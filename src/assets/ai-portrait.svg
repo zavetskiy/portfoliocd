@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="AI portrait">
+  <defs>
+    <radialGradient id="bg" cx="28%" cy="18%" r="90%">
+      <stop offset="0%" stop-color="#4fd1ff" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#0b1020" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#050611" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#a855ff" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#4fd1ff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4fd1ff"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855ff"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feColorMatrix in="b" type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 0.9 0" result="c"/>
+      <feMerge>
+        <feMergeNode in="c"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="microGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="210" r="210" fill="url(#glow)" opacity="0.9"/>
+
+  <!-- Circuit ring -->
+  <g filter="url(#softGlow)">
+    <circle cx="256" cy="256" r="188" fill="none" stroke="url(#stroke)" stroke-width="10" opacity="0.9"/>
+    <circle cx="256" cy="256" r="158" fill="none" stroke="#4fd1ff" stroke-width="2" opacity="0.35"/>
+    <circle cx="256" cy="256" r="132" fill="none" stroke="#a855ff" stroke-width="2" opacity="0.25"/>
+  </g>
+
+  <!-- Head silhouette (abstract) -->
+  <g filter="url(#microGlow)">
+    <path d="M318 184c-14-40-50-66-95-66-59 0-107 46-107 103 0 34 17 66 44 85v62c0 16 13 30 30 30h114c17 0 30-14 30-30v-45c23-18 38-45 38-75 0-22-8-44-21-64z"
+      fill="rgba(15,23,42,0.88)" stroke="rgba(79,209,255,0.55)" stroke-width="2"/>
+
+    <!-- Visor -->
+    <path d="M167 234c18-22 45-36 76-36 30 0 58 14 76 36"
+      fill="none" stroke="#4fd1ff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    <path d="M178 252c15-16 37-26 61-26 24 0 46 10 61 26"
+      fill="none" stroke="#a855ff" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+
+    <!-- Neural/circuit nodes -->
+    <g fill="#4fd1ff" opacity="0.9">
+      <circle cx="210" cy="300" r="4"/>
+      <circle cx="240" cy="330" r="4"/>
+      <circle cx="272" cy="308" r="4"/>
+      <circle cx="298" cy="340" r="4"/>
+    </g>
+    <g stroke="#38bdf8" stroke-width="2" opacity="0.75" fill="none">
+      <path d="M210 300 L240 330 L272 308 L298 340"/>
+      <path d="M240 330 L240 368"/>
+      <path d="M272 308 L272 368"/>
+    </g>
+
+    <!-- Chip at bottom -->
+    <rect x="205" y="368" width="102" height="64" rx="14"
+      fill="rgba(2,6,23,0.85)" stroke="rgba(168,85,255,0.7)" stroke-width="2"/>
+    <g stroke="rgba(79,209,255,0.75)" stroke-width="2">
+      <path d="M222 368v-16"/>
+      <path d="M244 368v-16"/>
+      <path d="M266 368v-16"/>
+      <path d="M288 368v-16"/>
+      <path d="M222 432v16"/>
+      <path d="M244 432v16"/>
+      <path d="M266 432v16"/>
+      <path d="M288 432v16"/>
+    </g>
+    <path d="M228 398h56" stroke="#4fd1ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <path d="M228 412h32" stroke="#a855ff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Small floating dots -->
+  <g fill="#4fd1ff" opacity="0.55">
+    <circle cx="110" cy="120" r="3"/>
+    <circle cx="412" cy="96" r="3"/>
+    <circle cx="420" cy="404" r="3"/>
+    <circle cx="96" cy="392" r="3"/>
+  </g>
+</svg>
