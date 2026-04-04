@@ -1,29 +1,23 @@
 import SectionHeader from './SectionHeader';
+import { useApp } from '../context/AppContext.jsx';
+import { t } from '../i18n/translations.js';
 
 export default function AboutSection() {
+  const { lang } = useApp();
   return (
     <section id="about" className="section about-section">
       <div className="container section-inner fade-in-on-scroll">
-        <SectionHeader kicker="Кто я" title="Обо мне" />
+        <SectionHeader kicker={t(lang, 'about.kicker')} title={t(lang, 'about.title')} />
         <div className="about-grid">
           <div className="glass-card about-card">
             <p className="about-text">
-              Меня зовут <span className="text-highlight">Цой Даниил</span>, мне{' '}
-              <span className="text-highlight">15 лет</span>. Я начинающий
-              frontend‑разработчик, увлечённый созданием современных и стильных
-              веб‑приложений. Постоянно изучаю новые технологии и стремлюсь
-              развиваться в сфере IT, создавая удобные и красивые интерфейсы.
+              {t(lang, 'about.text1')}
             </p>
             <p className="about-text secondary">
-              Мне нравится сочетать минималистичный дизайн с мощными визуальными
-              эффектами — плавные анимации, неоновые акценты и аккуратный UI, который
-              чувствуется живым, но не перегруженным.
+              {t(lang, 'about.text2')}
             </p>
             <p className="about-text tertiary">
-              Сейчас изучаю <span className="text-highlight">React</span>,
-              <span className="text-highlight"> TypeScript</span> и подходы к
-              построению удобных интерфейсов, тестирую идеи с помощью AI‑ассистентов и
-              собираю собственный набор best‑практик по фронтенду.
+              {t(lang, 'about.text3')}
             </p>
             <div className="about-pillRow">
               <span className="about-pill">UI/UX mindset</span>
@@ -33,35 +27,35 @@ export default function AboutSection() {
           </div>
           <div className="about-side">
             <div className="about-stat glass-chip">
-              <span className="label">Возраст</span>
+              <span className="label">{t(lang, 'about.exp')}</span>
               <span className="value">15</span>
             </div>
             <div className="about-stat glass-chip">
-              <span className="label">Фокус</span>
+              <span className="label">Focus</span>
               <span className="value">Frontend / UI</span>
             </div>
             <div className="about-stat glass-chip">
-              <span className="label">Стек</span>
+              <span className="label">Stack</span>
               <span className="value">HTML • CSS • JS • TS</span>
             </div>
           </div>
           <div className="about-gallery">
             <div className="about-galleryItem about-galleryItem--code">
-              <span className="about-galleryLabel">Чистый код</span>
+              <span className="about-galleryLabel">Clean Code</span>
               <span className="about-galleryText">
-                Структурирую проекты так, чтобы их было легко развивать и поддерживать.
+                Structured projects for easy growth and maintenance.
               </span>
             </div>
             <div className="about-galleryItem about-galleryItem--ai">
-              <span className="about-galleryLabel">Код + AI</span>
+              <span className="about-galleryLabel">Code + AI</span>
               <span className="about-galleryText">
-                Экспериментирую с нейросетями, ускоряя поиск решений и генерацию идей.
+                Experimenting with neural networks for faster solutions.
               </span>
             </div>
             <div className="about-galleryItem about-galleryItem--future">
-              <span className="about-galleryLabel">Дальнейшие цели</span>
+              <span className="about-galleryLabel">Future Goals</span>
               <span className="about-galleryText">
-                Углубиться в анимации, микровзаимодействия и создавать продуктовый UI.
+                Deep dive into animations and product UI creation.
               </span>
             </div>
           </div>

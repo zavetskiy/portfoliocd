@@ -1,7 +1,10 @@
 import aiPortrait from '../assets/ai-portrait.svg';
 import HeroAvatarCD from './HeroAvatarCD';
+import { useApp } from '../context/AppContext.jsx';
+import { t } from '../i18n/translations.js';
 
 export default function HeroSection() {
+  const { lang } = useApp();
   return (
     <section id="hero" className="section hero-section">
       <div className="container hero-grid">
@@ -12,17 +15,16 @@ export default function HeroSection() {
               <span className="hero-photoWrap" aria-hidden="true">
                 <img className="hero-photo" src={aiPortrait} alt="" />
               </span>
-              <span className="hero-name neon-text">Цой Даниил</span>
+              <span className="hero-name neon-text">{t(lang, 'hero.name')}</span>
             </span>
-            <span className="hero-role">Frontend Developer</span>
+            <span className="hero-role">{t(lang, 'hero.role')}</span>
           </h1>
           <p className="hero-subtitle">
-            Создаю футуристичные, минималистичные и удобные интерфейсы с акцентом на
-            анимации, деталях и современных веб‑технологиях.
+            {t(lang, 'hero.subtitle')}
           </p>
           <div className="hero-cta">
-            <a href="#about" className="btn btn-primary">Узнать обо мне</a>
-            <a href="#skills" className="btn btn-ghost">Мои навыки</a>
+            <a href="#about" className="btn btn-primary">{t(lang, 'nav.about')}</a>
+            <a href="#skills" className="btn btn-ghost">{t(lang, 'nav.skills')}</a>
           </div>
           <div className="hero-meta">
             <span className="meta-pill">HTML • CSS • JS • TS</span>
@@ -35,7 +37,7 @@ export default function HeroSection() {
             <HeroAvatarCD />
             <div className="hero-status">
               <span className="status-dot" />
-              <span>Online • Coding with AI</span>
+              <span>{t(lang, 'hero.status')}</span>
             </div>
             <div className="hero-stack">
               <span>TypeScript</span>

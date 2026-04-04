@@ -1,4 +1,6 @@
 import SectionHeader from './SectionHeader';
+import { useApp } from '../context/AppContext.jsx';
+import { t } from '../i18n/translations.js';
 
 const SKILLS = [
   { icon: 'TS', iconClass: 'skill-icon--ts', label: 'TypeScript', tag: 'Strong Typing' },
@@ -9,10 +11,11 @@ const SKILLS = [
 ];
 
 export default function SkillsSection() {
+  const { lang } = useApp();
   return (
     <section id="skills" className="section skills-section">
       <div className="container section-inner fade-in-on-scroll">
-        <SectionHeader kicker="Мои инструменты" title="Навыки" />
+        <SectionHeader kicker={t(lang, 'skills.kicker')} title={t(lang, 'skills.title')} />
         <div className="skills-grid">
           {SKILLS.map(({ icon, iconClass, label, tag }) => (
             <div key={label} className="skill-card">

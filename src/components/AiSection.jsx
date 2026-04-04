@@ -1,44 +1,42 @@
 import SectionHeader from './SectionHeader';
+import { useApp } from '../context/AppContext.jsx';
+import { t } from '../i18n/translations.js';
 
 const AI_TOOLS = [
   {
     icon: 'C',
     iconClass: 'ai-cursor',
-    name: 'Cursor AI',
-    desc: 'Использую Cursor как основной редактор для ускорения разработки, рефакторинга и генерации идей.',
+    key: 'cursor',
   },
   {
     icon: 'G',
     iconClass: 'ai-chatgpt',
-    name: 'ChatGPT',
-    desc: 'Помогает находить решения, разбирать сложные темы и улучшать качество кода.',
+    key: 'chatgpt',
   },
   {
     icon: 'D',
     iconClass: 'ai-deepseek',
-    name: 'DeepSeek',
-    desc: 'Использую для экспериментов, оптимизации и анализа разных подходов в разработке.',
+    key: 'deepseek',
   },
 ];
 
 export default function AiSection() {
+  const { lang } = useApp();
   return (
     <section id="ai" className="section ai-section">
       <div className="container section-inner fade-in-on-scroll">
-        <SectionHeader kicker="AI в моём коде" title="Опыт работы с AI" />
+        <SectionHeader kicker={t(lang, 'ai.kicker')} title={t(lang, 'ai.title')} />
 
         <p className="ai-text">
-          Я активно использую современные нейросети и AI‑инструменты в разработке,
-          что помогает мне ускорять процесс создания проектов и находить эффективные
-          решения.
+          {t(lang, 'ai.text')}
         </p>
 
         <div className="ai-grid">
-          {AI_TOOLS.map(({ icon, iconClass, name, desc }) => (
-            <div key={name} className="ai-card">
+          {AI_TOOLS.map(({ icon, iconClass, key }) => (
+            <div key={key} className="ai-card">
               <div className={`ai-icon ${iconClass}`}>{icon}</div>
-              <h3 className="ai-name">{name}</h3>
-              <p className="ai-desc">{desc}</p>
+              <h3 className="ai-name">{t(lang, `ai.${key}.title`)}</h3>
+              <p className="ai-desc">{t(lang, `ai.${key}.desc`)}</p>
             </div>
           ))}
         </div>
