@@ -4,19 +4,19 @@ import { t } from '../i18n/translations.js';
 
 const PROJECTS = [
   {
-    icon: 'W',
+    icon: 'P',
     iconClass: 'project-icon--web',
     key: 'portfolio',
   },
   {
-    icon: 'R',
+    icon: 'F',
     iconClass: 'project-icon--react',
-    key: 'dashboard',
+    key: 'fastfood',
   },
   {
-    icon: 'A',
-    iconClass: 'project-icon--ai',
-    key: 'landing',
+    icon: 'S',
+    iconClass: 'project-icon--ui',
+    key: 'silverhouse',
   },
 ];
 

@@ -9,7 +9,7 @@ export default function HeroSection() {
     <section id="hero" className="section hero-section">
       <div className="container hero-grid">
         <div className="hero-content">
-          <p className="hero-eyebrow">Frontend • Cyberpunk • Neon UI</p>
+          <p className="hero-eyebrow">{t(lang, 'hero.eyebrow')}</p>
           <h1 className="hero-title">
             <span className="hero-nameRow">
               <span className="hero-photoWrap" aria-hidden="true">
