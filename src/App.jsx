@@ -8,6 +8,7 @@ import {
   HeroSection,
   AboutSection,
   SkillsSection,
+  ProjectsSection,
   AiSection,
   Footer,
 } from './components';
@@ -34,6 +35,7 @@ export default function App() {
         <HeroSection />
         <AboutSection />
         <SkillsSection />
+        <ProjectsSection />
         <AiSection />
       </main>
 

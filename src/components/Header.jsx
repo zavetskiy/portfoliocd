@@ -41,6 +41,7 @@ export default function Header() {
           <a href="#hero" className="nav-link">{t(lang, 'nav.home')}</a>
           <a href="#about" className="nav-link">{t(lang, 'nav.about')}</a>
           <a href="#skills" className="nav-link">{t(lang, 'nav.skills')}</a>
+          <a href="#projects" className="nav-link">{t(lang, 'nav.projects')}</a>
           <a href="#ai" className="nav-link">{t(lang, 'nav.ai')}</a>
           <div className="contact-dropdown" ref={contactRef}>
             <button
